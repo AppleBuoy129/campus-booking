@@ -1,0 +1,11 @@
+'use client';
+
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
+  return (
+    <>
+      <h1>Something went wrong</h1>
+      <p className="mb-4">We could not reach the booking service.</p>
+      <button onClick={reset}>Try again</button>
+    </>
+  );
+}

@@ -1,0 +1,12 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-038" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-038
+{"status":"healthy","uptime":99.8921681,"timestamp":"2026-12-27T12:54:45.578Z","dependencies":{"api":"up"}}
+
+
+# Server log lines for correlation id exam-FA23-BCS-038 (latest request)
+{"level":30,"time":"2026-12-27T12:54:45.547Z","service":"campus-booking","correlationId":"exam-FA23-BCS-038","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-27T12:54:45.567Z","service":"campus-booking","correlationId":"exam-FA23-BCS-038","method":"GET","path":"/api/v1/resources","msg":"request received"}
+{"level":30,"time":"2026-12-27T12:54:45.575Z","service":"campus-booking","correlationId":"exam-FA23-BCS-038","method":"GET","path":"/api/v1/resources","status":200,"msg":"api handled"}
+{"level":30,"time":"2026-12-27T12:54:45.578Z","service":"campus-booking","correlationId":"exam-FA23-BCS-038","path":"/resources?limit=1","status":200,"msg":"api call"}
+{"level":30,"time":"2026-12-27T12:54:45.578Z","service":"campus-booking","correlationId":"exam-FA23-BCS-038","status":"healthy","api":"up","msg":"health check"}
