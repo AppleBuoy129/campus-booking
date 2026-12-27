@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoanForm } from '@/components/LoanForm';
 import type { Loan, LoanInput, Resource } from '@/lib/types';
@@ -16,6 +17,7 @@ async function json(url: string, init?: RequestInit) {
 
 export function Dashboard({ resources, defaultResourceId }: { resources: Resource[]; defaultResourceId?: string }) {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const loans = useQuery<Row[]>({
     queryKey: key,
     queryFn: async () => {
@@ -34,7 +36,10 @@ export function Dashboard({ resources, defaultResourceId }: { resources: Resourc
       return { previous };
     },
     onError: (_error, _input, context) => queryClient.setQueryData(key, context?.previous),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
+    onSettled: () => {
+      router.refresh(); // the free counts in the dropdown come from the server page
+      return queryClient.invalidateQueries({ queryKey: key });
+    },
   });
 
   const name = (loan: Row) => resources.find((r) => r.id === loan.resourceId)?.name ?? loan.resourceName ?? loan.resourceId;
